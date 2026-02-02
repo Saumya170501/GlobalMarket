@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Global Markets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="dashboard-page">
+    <!-- Top Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text">Global<strong>Markets</strong></span>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="#watchlists" class="nav-link">Watchlists</a>
+                <a href="#alerts" class="nav-link">Alerts</a>
+                <a href="#community" class="nav-link">Community</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="btn btn-primary btn-small upgrade-btn">
+                <span>✨ Upgrade to Pro</span>
+            </button>
+            <div class="profile-dropdown">
+                <button class="profile-btn" id="profileBtn">
+                    <div class="profile-avatar" id="userAvatar">U</div>
+                    <span class="profile-name" id="userName">User</span>
+                    <span class="dropdown-arrow">▼</span>
+                </button>
+                <div class="profile-menu" id="profileMenu">
+                    <a href="#profile" class="profile-menu-item">
+                        <span class="menu-icon">👤</span>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="#settings" class="profile-menu-item">
+                        <span class="menu-icon">⚙️</span>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#billing" class="profile-menu-item">
+                        <span class="menu-icon">💳</span>
+                        <span>Billing</span>
+                    </a>
+                    <div class="profile-menu-divider"></div>
+                    <a href="#" class="profile-menu-item" id="logoutBtn">
+                        <span class="menu-icon">🚪</span>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">My Watchlists</h3>
+                <div class="watchlist-items">
+                    <div class="watchlist-item active">
+                        <span class="watchlist-icon">✓</span>
+                        <span class="watchlist-name">Tech Stocks</span>
+                        <span class="watchlist-count">8</span>
+                    </div>
+                    <div class="watchlist-item">
+                        <span class="watchlist-icon">✓</span>
+                        <span class="watchlist-name">Crypto Top 5</span>
+                        <span class="watchlist-count">5</span>
+                    </div>
+                    <div class="watchlist-item">
+                        <span class="watchlist-icon">✓</span>
+                        <span class="watchlist-name">Commodities</span>
+                        <span class="watchlist-count">6</span>
+                    </div>
+                    <div class="watchlist-item">
+                        <span class="watchlist-icon">✓</span>
+                        <span class="watchlist-name">Global Indices</span>
+                        <span class="watchlist-count">4</span>
+                    </div>
+                    <div class="watchlist-item">
+                        <span class="watchlist-icon">✓</span>
+                        <span class="watchlist-name">My Custom Mix</span>
+                        <span class="watchlist-count">12</span>
+                    </div>
+                </div>
+                <button class="btn btn-outline btn-full btn-small add-watchlist-btn">
+                    <span>+ New Watchlist</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Quick Stats</h3>
+                <div class="quick-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">Total Alerts</span>
+                        <span class="stat-value">2 active</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Watchlists</span>
+                        <span class="stat-value">5/5 used</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Watched Assets</span>
+                        <span class="stat-value">45</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Help & Support</h3>
+                <div class="support-links">
+                    <a href="#tutorial" class="support-link">📹 Tutorial Videos</a>
+                    <a href="#faq" class="support-link">❓ FAQ</a>
+                    <a href="#contact" class="support-link">📧 Contact Support</a>
+                    <a href="#docs" class="support-link">📚 Documentation</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Price Cards Section -->
+            <section class="dashboard-section">
+                <div class="section-header-row">
+                    <h2 class="section-title">Market Overview</h2>
+                    <p class="update-time">Last updated: <span id="lastUpdate">2:45 PM</span> (15 min delayed)</p>
+                </div>
+                <div class="price-cards-grid" id="priceCards">
+                    <!-- Price cards will be generated by JS -->
+                </div>
+                <button class="btn btn-text add-price-btn">
+                    <span>+ Add more prices</span>
+                </button>
+            </section>
+
+            <!-- Correlation Heatmap Section -->
+            <section class="dashboard-section">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Correlation Heatmap</h3>
+                            <p class="card-subtitle">10 assets max - FREE tier</p>
+                        </div>
+                        <div class="card-controls">
+                            <label for="timePeriod">Time Period:</label>
+                            <select id="timePeriod" class="select-input">
+                                <option value="1d">1 Day</option>
+                                <option value="7d" selected>7 Days</option>
+                                <option value="30d">30 Days</option>
+                                <option value="90d">90 Days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="heatmap-container" id="correlationHeatmap">
+                            <!-- Heatmap will be generated by JS -->
+                        </div>
+                        <div class="heatmap-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: hsl(0, 70%, 50%);"></span>
+                                <span>Negative</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: hsl(45, 70%, 55%);"></span>
+                                <span>Neutral</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: hsl(140, 70%, 45%);"></span>
+                                <span>Positive</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="index.html#pricing" class="btn btn-outline btn-full">
+                            <span>View Full Heatmap (Pro)</span>
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Alerts Section -->
+            <section class="dashboard-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Alerts</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="alerts-list" id="alertsList">
+                            <!-- Alerts will be generated by JS -->
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#alerts" class="btn btn-text btn-full">View All Alerts</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upgrade CTA -->
+            <section class="dashboard-section">
+                <div class="upgrade-card">
+                    <div class="upgrade-icon">⚡</div>
+                    <h3 class="upgrade-title">Ready for More?</h3>
+                    <ul class="upgrade-features">
+                        <li>✓ Real-time data updates</li>
+                        <li>✓ Unlimited alerts</li>
+                        <li>✓ 50 assets in heatmap</li>
+                        <li>✓ Mobile app access</li>
+                    </ul>
+                    <a href="index.html#pricing" class="btn btn-primary btn-full btn-large">
+                        <span>Upgrade to Pro - $19/month</span>
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <div class="footer-content">
+            <p class="footer-update">
+                Last data update: <span id="footerUpdate">Feb 1, 2026 at 2:45 PM EST</span> (15 min delayed)
+            </p>
+            <p class="footer-sources">
+                Data sources: Alpha Vantage, CoinGecko, Yahoo Finance
+            </p>
+            <div class="footer-links">
+                <a href="#accuracy">Data Accuracy</a>
+                <a href="#report">Report Issue</a>
+                <a href="#feedback">Feedback</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Dashboard Script -->
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

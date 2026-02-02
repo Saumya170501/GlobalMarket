@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email - Global Markets</title>
+    <meta name="description" content="Verify your email address to access Global Markets">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body class="auth-page">
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-visual">
+            <div class="auth-visual-content">
+                <div class="logo-large">
+                    <span class="logo-icon">📊</span>
+                    <span class="logo-text">Global<strong>Markets</strong></span>
+                </div>
+                <h2 class="auth-visual-title">Almost There!</h2>
+                <p class="auth-visual-subtitle">
+                    Just one more step to access your Global Markets account
+                </p>
+
+                <div class="auth-features">
+                    <div class="auth-feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Secure account verification</span>
+                    </div>
+                    <div class="auth-feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Protection against spam accounts</span>
+                    </div>
+                    <div class="auth-feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Ready in less than a minute</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Verification Content -->
+        <div class="auth-form-container">
+            <div class="auth-form-content">
+                <div class="verification-container">
+                    <div class="verification-icon">📧</div>
+
+                    <h1 class="auth-title">Verify Your Email</h1>
+                    <p class="auth-subtitle">
+                        We've sent a verification link to:<br>
+                        <strong id="userEmailDisplay" class="user-email-highlight"></strong>
+                    </p>
+
+                    <div class="verification-status" id="verificationStatus">
+                        <div class="status-checking" id="statusChecking">
+                            <div class="spinner"></div>
+                            <span>Checking verification status...</span>
+                        </div>
+                        <div class="status-pending" id="statusPending" style="display: none;">
+                            <div class="info-box">
+                                <p><strong>Please check your email inbox</strong></p>
+                                <p>Click the verification link in the email we sent you.</p>
+                                <p class="text-muted">Don't forget to check your spam folder if you don't see it.</p>
+                            </div>
+                        </div>
+                        <div class="status-verified" id="statusVerified" style="display: none;">
+                            <div class="success-box">
+                                <span class="success-icon">✓</span>
+                                <p><strong>Email verified!</strong></p>
+                                <p>Redirecting to dashboard...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="verification-actions">
+                        <button class="btn btn-primary btn-full" id="resendBtn">
+                            <span id="resendText">Resend Verification Email</span>
+                        </button>
+
+                        <p class="resend-timer" id="resendTimer" style="display: none;">
+                            You can resend in <strong id="timerSeconds">60</strong> seconds
+                        </p>
+
+                        <div class="verification-links">
+                            <a href="auth.html?mode=login" class="auth-link">← Back to Login</a>
+                            <span class="link-separator">•</span>
+                            <a href="#" id="logoutLink" class="auth-link">Logout</a>
+                        </div>
+                    </div>
+
+                    <div class="message-box" id="messageBox" style="display: none;"></div>
+                </div>
+
+                <div class="auth-security">
+                    <span class="security-icon">🔒</span>
+                    <span>Email verification helps keep your account secure</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Verification Script -->
+    <script src="verify-email.js"></script>
+</body>
+
+</html>

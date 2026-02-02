@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Demo - Global Markets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .demo-header {
+            padding: calc(70px + var(--spacing-2xl)) 0 var(--spacing-2xl);
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+
+        .demo-content {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        .demo-heatmap-large {
+            background: var(--bg-secondary);
+            padding: var(--spacing-2xl);
+            border-radius: var(--radius-2xl);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-xl);
+        }
+
+        .demo-cell {
+            aspect-ratio: 1;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            transition: all var(--transition-base);
+            cursor: pointer;
+            padding: var(--spacing-sm);
+        }
+
+        .demo-cell:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .demo-cell-symbol {
+            font-size: var(--font-size-sm);
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .demo-cell-value {
+            font-size: var(--font-size-lg);
+            font-weight: 800;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            margin-top: var(--spacing-xl);
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text">Global<strong>Markets</strong></span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#features" class="nav-link">Features</a>
+                <a href="index.html#pricing" class="nav-link">Pricing</a>
+            </div>
+            <div class="nav-actions">
+                <a href="auth.html?mode=login" class="btn btn-secondary">Sign In</a>
+                <a href="auth.html?mode=signup" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Demo Header -->
+    <section class="demo-header">
+        <div class="container">
+            <h1 class="section-title">Live Correlation Demo</h1>
+            <p class="section-subtitle">See how global markets correlate in real-time</p>
+        </div>
+    </section>
+
+    <!-- Demo Content -->
+    <section class="demo-content">
+        <div class="container">
+            <div class="demo-heatmap-large">
+                <h3 style="margin-bottom: var(--spacing-lg);">Asset Correlation Matrix</h3>
+                <p style="color: var(--text-secondary); margin-bottom: var(--spacing-xl);">
+                    Values range from -1 (inverse correlation) to +1 (perfect correlation).
+                    Watch them update in real-time!
+                </p>
+                <div class="demo-grid" id="demoGrid"></div>
+                <div class="demo-controls">
+                    <button class="btn btn-primary" id="refreshBtn">
+                        <span>Refresh Data</span>
+                        <span class="btn-icon">🔄</span>
+                    </button>
+                    <a href="auth.html?mode=signup" class="btn btn-outline">
+                        <span>Sign Up for Full Access</span>
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const assets = [
+            { symbol: 'BTC', name: 'Bitcoin' },
+            { symbol: 'ETH', name: 'Ethereum' },
+            { symbol: 'SPY', name: 'S&P 500' },
+            { symbol: 'QQQ', name: 'Nasdaq' },
+            { symbol: 'GOLD', name: 'Gold' },
+            { symbol: 'OIL', name: 'Crude Oil' },
+            { symbol: 'EUR', name: 'Euro' },
+            { symbol: 'AAPL', name: 'Apple' },
+            { symbol: 'TSLA', name: 'Tesla' },
+            { symbol: 'BOND', name: 'Bonds' }
+        ];
+
+        function getCorrelationColor(value) {
+            if (value <= -0.7) return 'hsl(0, 80%, 50%)';
+            if (value <= -0.3) return 'hsl(20, 70%, 55%)';
+            if (value <= 0.3) return 'hsl(220, 15%, 40%)';
+            if (value <= 0.7) return 'hsl(140, 60%, 50%)';
+            return 'hsl(140, 80%, 45%)';
+        }
+
+        function createDemoGrid() {
+            const grid = document.getElementById('demoGrid');
+            grid.innerHTML = '';
+
+            assets.forEach(asset => {
+                const cell = document.createElement('div');
+                cell.className = 'demo-cell';
+
+                const correlation = (Math.random() * 2 - 1).toFixed(2);
+                const color = getCorrelationColor(parseFloat(correlation));
+
+                cell.style.background = color;
+                cell.innerHTML = `
+                    <div class="demo-cell-symbol">${asset.symbol}</div>
+                    <div class="demo-cell-value">${correlation}</div>
+                `;
+
+                cell.title = `${asset.name}: ${correlation}`;
+                grid.appendChild(cell);
+            });
+        }
+
+        function updateGrid() {
+            const cells = document.querySelectorAll('.demo-cell');
+            cells.forEach(cell => {
+                const correlation = (Math.random() * 2 - 1).toFixed(2);
+                const color = getCorrelationColor(parseFloat(correlation));
+
+                cell.style.background = color;
+                const valueElement = cell.querySelector('.demo-cell-value');
+                if (valueElement) {
+                    valueElement.textContent = correlation;
+                }
+            });
+        }
+
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            updateGrid();
+        });
+
+        // Auto-refresh every 5 seconds
+        setInterval(updateGrid, 5000);
+
+        // Initialize
+        createDemoGrid();
+    </script>
+</body>
+
+</html>
